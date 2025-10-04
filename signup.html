@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <div class="input-group">
+        <label for="newUsername">Username</label>
+        <input type="text" id="newUsername" required>
+      </div>
+      <div class="input-group">
+        <label for="newPassword">Password</label>
+        <input type="password" id="newPassword" required>
+      </div>
+      <button type="submit">Sign Up</button>
+      <p class="extra">Already have an account? <a href="index.html">Login</a></p>
+    </form>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById("signupForm");
+
+    signupForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("newUsername").value;
+      const password = document.getElementById("newPassword").value;
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      // Check if username exists
+      if (users.some(u => u.username === username)) {
+        alert("⚠ Username already exists!");
+        return;
+      }
+
+      // Save new user
+      users.push({ username, password });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("✅ Account created! You can now login.");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
